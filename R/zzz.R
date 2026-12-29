@@ -1,6 +1,4 @@
 startupmessage <- function() {
-  # Startup message obtained as
-  # > figlet -f slant MCLUST
   msg <- c(
     paste0(
       "\nWelcome to:\n",
@@ -18,11 +16,9 @@ startupmessage <- function() {
 }
 
 .onAttach <- function(lib, pkg) {
-  # unlock .mclust variable allowing its modification
-  # startup message
   msg <- startupmessage()
   if (!interactive()) {
-    msg[1] <- paste("Package 'envx' version", packageVersion("envx"))
+    msg[1] <- paste("Package 'envx' version", utils::packageVersion("envx"))
   }
   packageStartupMessage(msg)
   invisible()

@@ -49,5 +49,5 @@ test_that("non-interactive mode skips the menu", {
 
   result <- list_tutorials()
   expect_false(menu_called)
-  expect_s3_class(result, "tbl_df")
+  expect_s3_class(result, "data.frame")
 })

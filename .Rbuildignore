@@ -7,3 +7,4 @@ playground.R
 ^memory-bank/
 ^\.roomodes$
 ^\.clinerules.*
+^\.github$

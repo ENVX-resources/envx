@@ -6,7 +6,7 @@ test_that("check_version works as expected", {
     function(...) {
       structure(
         list(
-          url = "https://api.github.com/repos/januarharianto/envx/contents/DESCRIPTION"
+          url = "https://api.github.com/repos/ENVX-resources/envx/contents/DESCRIPTION"
         ),
         class = "httr2_request"
       )
