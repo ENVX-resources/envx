@@ -36,7 +36,7 @@ check_version <- function() {
         message(
           "A newer version (", github_version, ") is available on GitHub.\n",
           "You are currently using version ", local_version, ".\n",
-          "Use `remotes::install_github('januarharianto/envx')` to update."
+          "Use `remotes::install_github('ENVX-resources/envx')` to update."
         )
       } else {
         message("Your version (", local_version, ") is up to date.")

@@ -11,5 +11,10 @@ A package that contains tutorials, functions and data for use in ENVX1002 and EN
 \author{
 \strong{Maintainer}: Januar Harianto \email{januar.harianto@sydney.edu.au}
 
+Authors:
+\itemize{
+  \item Januar Harianto \email{januar.harianto@sydney.edu.au}
+}
+
 }
 \keyword{internal}

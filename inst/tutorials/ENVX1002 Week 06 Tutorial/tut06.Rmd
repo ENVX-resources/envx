@@ -23,6 +23,7 @@ description: "This tutorial will guide you through the steps to perform a two-sa
 
 ```{r setup, eval=TRUE, include=FALSE}
 library(learnr)
+library(ggplot2)
 knitr::opts_chunk$set(echo = TRUE)
 
 cattle <- readRDS("cattle.rds")
@@ -117,7 +118,7 @@ If we cannot determine the type of variable from the data source or the data dic
 ```
 
 ```{r ex-factor-hint}
-# Your need to specifically select the Breed variable within 
+# You need to specifically select the Breed variable within 
 # the cattle object and use the unique() function.
 ```
 
@@ -182,8 +183,8 @@ quiz(caption = "Test yourself before we move on",
       message = "Knowing the **number** of variables in the data helps us think about how to visualise the data and whether we have enough data to perform the analysis."),
     answer("To identify whether the data requires some processing before analysis.", 
       correct = TRUE, 
-      message = "And sometmes, data requires **processing** before analysis, such as conversion from character to factor variables and identification of missing values."),
-    incorrect = "Perhaps you should think some more (hint: think about the words in **bold**.",
+      message = "And sometimes, data requires **processing** before analysis, such as conversion from character to factor variables and identification of missing values."),
+    incorrect = "Perhaps you should think some more (hint: think about the words in **bold**).",
     allow_retry = TRUE
   )
 )
@@ -306,7 +307,7 @@ You can now go through the code above and run it in this document below. Play ar
 
 ## HATPC
 
-Let' use the **HATPC** method to guide us through the statistical analysis for a two-sample *t*-test. 
+Let's use the **HATPC** method to guide us through the statistical analysis for a two-sample *t*-test. 
 The steps are:
 
 1. **Hypothesis**: State the null and alternative hypotheses.
@@ -316,7 +317,7 @@ The steps are:
 5. **Conclusion**: Make a conclusion based on the p-value.
 
 ###
-Work through these steps should be routine for you by now. If you are unsure about any of the steps, you can always refer back to the previous labs and tutorials.
+Working through these steps should be routine for you by now. If you are unsure about any of the steps, you can always refer back to the previous labs and tutorials.
 
 ### Hypothesis
 
@@ -362,15 +363,16 @@ Lecture 6a covered the normality assumption. Try to work out how you would do it
 ```{r ex-normality-hint-2}
 # Using a boxplot should be simple as you have already done so
 # in the previous exercise.
-ggplot(data = cattle, mapping = aes(x = Weight)) +
-  geom_histogram()
+ggplot(data = cattle, mapping = aes(x = Breed, y = Weight)) +
+  geom_boxplot()
 ```
 
 ```{r ex-normality-hint-3}
 # QQ-plot
 ggplot(data = cattle, mapping = aes(sample = Weight)) +
   stat_qq() +
-  stat_qq_line()
+  stat_qq_line() +
+  facet_wrap(~ Breed)
 ```
 
 ```{r ex-normality-hint-4}
@@ -381,8 +383,8 @@ ggplot(data = cattle, mapping = aes(x = Weight)) +
 ```
 
 ```{r ex-normality-hint-5}
-# Shapiro-Wilk test
-shapiro.test(cattle$Weight)
+# Shapiro-Wilk test for each breed
+by(cattle$Weight, cattle$Breed, shapiro.test)
 ```
 
 

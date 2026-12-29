@@ -7,8 +7,6 @@
 #' @param tutorial Optional numeric value indicating which tutorial to open
 #' @return Invisibly returns a data frame of available tutorials
 #' @importFrom learnr available_tutorials run_tutorial
-#' @importFrom tibble tibble
-#' @importFrom purrr walk
 #' @export
 #'
 #' @examples
@@ -22,7 +20,7 @@
 list_tutorials <- function(tutorial = NULL) {
   # get the list of tutorials
   tutorials <- learnr::available_tutorials("envx")
-  tut_df <- tibble::tibble(tutorials)
+  tut_df <- as.data.frame(tutorials)
 
   # Menu choices formatted as "name - title"
   choices <- paste0(tut_df$name, " - ", tut_df$title)
@@ -48,10 +46,7 @@ list_tutorials <- function(tutorial = NULL) {
     }
   } else {
     # Non-interactive: just print the list
-    purrr::walk(
-      paste0(seq_along(choices), ": ", choices),
-      ~ cat(.x, "\n")
-    )
+    cat(paste0(seq_along(choices), ": ", choices), sep = "\n")
   }
 
   invisible(tut_df)

@@ -23,6 +23,9 @@ runtime: shiny_prerendered
 ```{r setup, include=FALSE}
 library(learnr)
 library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(readxl)
 knitr::opts_chunk$set(
 	cache = TRUE,
 	output = FALSE
@@ -32,19 +35,31 @@ button <- envx::create_download_button(
   "ENVX1002_tut10.xlsx",
   button_label = "Download ENVX1002_tut10.xlsx"
 )
+
+# Exercises can only use objects created in this setup chunk
+dat <- read_xlsx("ENVX1002_tut10.xlsx") |>
+  pivot_longer(cols = starts_with("generation_gwh_"),
+               names_to = "year",
+               values_to = "generation_gwh")
+```
+
+```{r add-efficiency, include=FALSE}
+# Setup for the exercises that come after efficiency is calculated
+dat$efficiency <- dat$generation_gwh / (dat$capacity_mw * 24 * 365 / 1000) * 100
+dat <- dat |> filter(efficiency < 200, efficiency > 10)
 ```
 
 ## What we will cover in this tutorial
 
 We will build upon what has been covered in the lecture, focussing on fitting a simple linear model, the assumptions, and the interpretation.
 
-The steps we will follow in this tutorial should be quite familiar, so you you will be ready for the practicals.
+The steps we will follow in this tutorial should be quite familiar, so you will be ready for the practicals.
 
 ## The data for this tutorial
 
 We will be looking at the same power plant dataset as last week -- [Global Power Plant Database](https://datasets.wri.org/dataset/540dcf46-f287-47ac-985d-269b04bea4c6) compiled by the World Resources Institute. 
 
-Last time we subset `Nuclear` power plants, and investigated the research question of whether higher power plant capacity was related to more power generated. This week - we'll explore the data further.
+Last time we subset `Nuclear` power plants, and investigated the research question of whether higher power plant capacity was related to more power generated. This week, we'll explore the data further.
 
 Download the data by clicking the button below:
 
@@ -58,7 +73,7 @@ Many interesting findings can come from simple data analysis. The more variables
 
 I was interested in the differences between power plants based on the primary fuel they use.
 
-First -- I will reformat the data to make it easier to work with. Most of the work as a data analyst is data cleaning (e.g. compiling different datasets, removing NA values or unusual outliers, restructing the dataframe). This combines all the annual generated energy (`generation_gwh_XXXX`) columns into one, with a new column called `Year`.
+First -- I will reformat the data to make it easier to work with. Most of the work as a data analyst is data cleaning (e.g. compiling different datasets, removing NA values or unusual outliers, restructuring the dataframe). This combines all the annual generated energy (`generation_gwh_XXXX`) columns into one, with a new column called `year`.
 
 ```{r}
 library(readxl)
@@ -141,7 +156,7 @@ So power plants that are designed to have a bigger capacity will output more pow
 
 $$ \text{efficiency} = \frac{\text{generated power}}{\text{maximum capacity}} \cdot 100\% $$
 - `capacity_mw` is the maximum power output of the power plant for an hour
-- `generation_ghw` is the total power generated in a year
+- `generation_gwh` is the total power generated in a year
 
 To calculate maximum capacity, we can multiply `capacity_mw` by the number of hours in a year (24 x 365 hours), then convert from megawatts (MW) to gigawatts (GW) (/ 1000). Let's do this on a global scope, so we can compare more types of power plants.
 
@@ -151,8 +166,7 @@ dat$max_capacity_gwh <- dat$capacity_mw * 24 * 365 / 1000
 dat$efficiency <- dat$generation_gwh / dat$max_capacity_gwh * 100
 
 # remove outliers
-# dat <- dat |> filter(efficiency < 200, efficiency > 10)
-dat <- dat[dat$efficiency < 200 & dat$efficiency > 10, ] # any powerplant operating outside these ranges seem suspicious
+dat <- dat |> filter(efficiency < 200, efficiency > 10) # any power plant operating outside this range seems suspicious
 
 # boxplot efficiency vs primary fuels
 boxplot(dat$efficiency ~ dat$primary_fuel, 
@@ -165,9 +179,9 @@ boxplot(dat$efficiency ~ dat$primary_fuel,
 
 Some interesting findings:
 
-- Many power plants exceed the maximum capacity (i.e. overloading the grid) -- but not very safe. The outliers could be worth investigating.
-- Nuclear power does not exceed maximum capacity because an overload = meltdown! It is also the most efficient power source.
-- Solar power and (battery) storage are the least efficient.
+- Some power plants exceed the maximum capacity (i.e. overloading the grid) -- but not very safe. The outliers could be worth investigating.
+- Nuclear power almost never exceeds maximum capacity because an overload = meltdown! It is also the most efficient power source.
+- Oil, solar power and (battery) storage are the least efficient.
 
 ###
 
@@ -177,7 +191,7 @@ Again, how does the Australian data compare?
 - What is the most efficient primary fuel in Australia?
 - How do renewables (hydro, solar, wind) compare to fossil fuels in terms of efficiency?
 
-```{r calculate-aus-efficiency, exercise = TRUE}
+```{r calculate-aus-efficiency, exercise = TRUE, exercise.setup = "add-efficiency"}
 # Subset the Australian dataset
 
 ```
@@ -191,9 +205,9 @@ First we visualise our data. When choosing a research question...
 - Which plots (i.e. relationships) look easy to model? (i.e. linear, no fanning)
 - Is there enough data? Ideally we'd like 30+ points (reliability).
 
-There are methods to deal with non-linear relationships (e.g. transformation), but the methods to deal with fanning in linear data is beyond the scope of this course (more complex models).
+There are methods to deal with non-linear relationships (e.g. transformation), but the methods to deal with fanning in linear data are beyond the scope of this course (more complex models).
 
-```{r visualize-relationships, exercise = TRUE}
+```{r visualize-relationships, exercise = TRUE, exercise.setup = "add-efficiency"}
 # simple linear regression
 aus_dat <- dat |>
   filter(country == "AUS") |> # subset only Australian power plants
@@ -205,7 +219,7 @@ ggplot(aus_dat, aes(x = capacity_mw, y = generation_gwh, color = as.factor(prima
   facet_wrap(~ primary_fuel, scales = "free") +     # Separate plots for each primary fuel
   theme_classic() +                                 # Clean theme
   labs(x = "Capacity (MW)", y = "Generation (GWh)", # Axis labels
-       color = "Primary Fuel")                      # Remove legend title
+       color = "Primary Fuel")                      # Legend title
 
 ```
 
@@ -222,14 +236,14 @@ Subset some data (any country, any fuel type) -- is there a linear relationship 
 
 Steps for SLR:
 
-1. Understand the variables (capacity_mw vs generation_ghw)
+1. Understand the variables (capacity_mw vs generation_gwh)
 2. Explore data (scatterplot, correlation)
 3. Fit model (`lm()`)
 4. Check assumptions (`plot(mod)`, `ggplot2::autoplot(mod)`)
 5. Assess model fit (`summary(mod)`, p-values, hypothesis test/s)
 6. Interpret output (equation, R^2^, residual standard error)
 
-```{r fit-linear-model, exercise = TRUE}
+```{r fit-linear-model, exercise = TRUE, exercise.setup = "add-efficiency"}
 # subset the data
 dat_coal <- dat |>
   filter(country == "AUS", primary_fuel == "Coal") |> # subset only coal power plants

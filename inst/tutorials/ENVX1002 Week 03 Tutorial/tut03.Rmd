@@ -78,7 +78,7 @@ In traditional scientific writing, you might (in some kind of order):
 
 1. Run analyses in R/Excel/some other tool
 2. Copy your results into Excel
-3. Create/edit graphs in another program (e.g. Phtotoshop) because Excel has a limited set of options
+3. Create/edit graphs in another program (e.g. Photoshop) because Excel has a limited set of options
 4. Manually paste everything into Word, and check formatting
 5. Repeat the entire process again if your data changes just one bit
 
@@ -96,7 +96,7 @@ Quarto documents (`.qmd` files) combine three main elements:
 
 In Lab 01, you learned the basics of Quarto. Now, we'll build on those skills to create professional scientific reports that:
 
-- Following scientific writing conventions
+- Follow scientific writing conventions
 - Include data analysis to support your findings
 - Create publication-quality visualisations to communicate your results
 - Make your work reproducible so others can verify and build upon it
@@ -180,7 +180,7 @@ quiz(
     allow_retry = TRUE
   ),
   
-  question("Where does this belong? \n```{r}\ntitle: \"My Analysis\"\nformat: html```",
+  question("Where does this belong? \n```yaml\ntitle: \"My Analysis\"\nformat: html\n```",
     answer("YAML header", correct = TRUE),
     answer("Text"),
     answer("Code"),
@@ -235,7 +235,7 @@ When you click "Render", you should see:
 
 For example, if your document is named `penguins-report.qmd`, you'll see `penguins-report.html` appear in your project folder.
 
-### The `.html. file is what you will submit, not the `.qmd` file
+### The `.html` file is what you will submit, not the `.qmd` file
 
 Importantly you need to know that in the end, you're using a `.qmd` file to create a final product to publish. Here it's an HTML file, but you can also render to PDF, Word, or other formats. We'll stick to HTML for now.
 
@@ -245,12 +245,12 @@ The YAML header at the top of your Quarto document controls the document setting
 
 - `title`: The title of your document
 - `author`: Your name
-- `format`: The output format of your document (e.g., `html`, `pdf`, `word`)
+- `format`: The output format of your document (e.g., `html`, `pdf`, `docx`)
 - `theme`: The appearance of your document (e.g., `cosmo`, `flatly`, `journal`)
 - `toc`: Whether to include a table of contents in your document
-- `highlight`: The syntax highlighting style for code blocks
-- `code_folding`: Whether to include code folding in your document
-- `embed_resources`: Whether to embed resources (e.g., images and styling) in your document
+- `highlight-style`: The syntax highlighting style for code blocks
+- `code-fold`: Whether to fold code blocks in your document
+- `embed-resources`: Whether to embed resources (e.g., images and styling) in your document
 
 In the end you will have a document that perhaps, looks like this:
 
@@ -261,9 +261,9 @@ author: "Your Name"
 format: html
 theme: cosmo
 toc: true
-highlight: github
-code_folding: true
-embed_resources: true
+highlight-style: github
+code-fold: true
+embed-resources: true
 ---
 
 [... and your content goes here...]
@@ -304,21 +304,21 @@ When your document is rendered, R will:
 
 ### Code chunk options
 
-You can control how code and output appear using chunk options. These are applied using `#|` comments a the beginning of the chunk. For example:
+You can control how code and output appear using chunk options. These are applied using `#|` comments at the beginning of the chunk. For example:
 
 <pre><code>```{r}
 #| echo: false
 1:10
 ```</code></pre>
 
-In the above, the code will be completely hidden but the plot will be shown. For the code chunk below:
+In the above, the code will be completely hidden but the output will be shown. For the code chunk below:
 
 <pre><code>```{r}
 #| code-fold: true
 1:10
 ```</code></pre>
 
-The code will be shown but it is "folded" by default, and the plot still shows. Try it!
+The code will be shown but it is "folded" by default, and the output still shows. Try it!
 
 Common chunk options (you can use a combination to produce a specific effect):
 
@@ -364,7 +364,7 @@ were apples.
 
 Let's create a scientific report about penguins using the Palmer Penguins dataset. We'll go through this step by step, building up our document and seeing how code and text work together.
 
-**This report structure does NOT follow your project 1 structure and is only for practise.**
+**This report structure does NOT follow your project 1 structure and is only for practice.**
 
 Make sure to download the penguins.csv file (to the `data` folder if you want to follow this tutorial).
 
@@ -444,7 +444,7 @@ The dataset contains measurements for penguin species, island, bill dimensions, 
 
 ### 4. Visualise data
 
-Now add a new secion for data visualisation:
+Now add a new section for data visualisation:
 
 <pre><code>```{r}
 #| code-fold: true
@@ -462,7 +462,7 @@ Figure 1: Scatter plot of bill length and bill depth by species.
 Then write about the plot, making sure to reference it:
 
 ```markdown
-There appears to be a clear separation between the three penguin species based on bill length and depth (see Figure 1). Gentoo penguins have the longest bills, while Adelie and Chinstrap penguins show distinct differences in bill dimensions. This suggests that bill morphology is an important feature for species identification.
+There appears to be a clear separation between the three penguin species based on bill length and depth (see Figure 1). Chinstrap penguins have the longest bills on average, closely followed by Gentoo penguins, whose bills are also the shallowest. Adelie penguins have the shortest bills. This suggests that bill morphology is an important feature for species identification.
 ```
 
 ```{r, include=FALSE}
@@ -479,7 +479,7 @@ ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm, color = species)) +
 
 Render your document. Then do the following steps to audit it before submission (to anywhere):
 
-1. Check that the report looks like it did not come out like a mess of code and text. The idea report should not indicate to the reader that it was written in Quarto (code-folding is for marking purposes, so pretend those did not exist).
+1. Check that the report looks like it did not come out like a mess of code and text. The ideal report should not indicate to the reader that it was written in Quarto (code-folding is for marking purposes, so pretend those did not exist).
 2. Go find your output file. This is the file you will submit. Open it in your browser and check that it looks as expected.
 3. Drag the output file somewhere else on your computer, ideally outside of your project. Open it again. If it still looks good, you're ready to submit.
 

@@ -23,7 +23,8 @@ description: "This tutorial will guide you through importing data into R and usi
 
 ```{r setup, include=FALSE, eval=TRUE}
 library(learnr)
-pacman::p_load(tidyverse, readr, readxl)
+library(tidyverse)
+library(readxl)
 smith_data <- read_excel("data/AgentSmith.xlsx")
 ```
 
@@ -109,7 +110,7 @@ envx::create_download_button(
 ```
 
 <br>
-The second dataset is called `AgentSmith.xlsx. The file extension is typical of an MS Excel file:
+The second dataset is called `AgentSmith.xlsx`. The file extension is typical of an MS Excel file:
 
 ```{r message=FALSE, echo=FALSE}
 envx::create_download_button(
@@ -119,7 +120,7 @@ envx::create_download_button(
 ```
 
 <br>
-Put both files into your current working directory. Do not put in a `"data"` folder for now.
+Put both files into your current working directory. Do not put them in a `"data"` folder for now.
 
 ### Reading data
 
@@ -238,9 +239,9 @@ Here are the solutions to the exercises:
 
 1. To display the first 10 rows of `smith_data`, use `head(smith_data, 10)`. The `head()` function displays the first few rows of a dataset, and the second argument specifies how many rows to display. To learn more about `head()`, type `?head` in the console.
 
-2. The `summary()` function on `smith_data` gives you a summary of the data. It tells you the number of observations (rows) and variables (columns), as well as some summary statistics for each variable. 
+2. The `summary()` function on `smith_data` gives you summary statistics for each variable (column), such as the minimum, median, mean and maximum of numeric variables. 
 
-3. To find the number of rows and columns in `smith_data`, one way is to use the `nrow()` and `ncol()` functions, respectively. For example, `nrow(smith_data)` will give you the number of rows in the dataset. Alternatively, the str() function will give you a lot of information about the dataset, including the number of rows and columns. **How would you know these functions exist?** Well, do a search online using "r" as a keyword: "r function to get number of rows in a dataset". You will likely find the answer on a site like Stack Overflow or the R documentation.
+3. To find the number of rows and columns in `smith_data`, one way is to use the `nrow()` and `ncol()` functions, respectively. For example, `nrow(smith_data)` will give you the number of rows in the dataset. Alternatively, the `str()` function will give you a lot of information about the dataset, including the number of rows and columns. **How would you know these functions exist?** Well, do a search online using "r" as a keyword: "r function to get number of rows in a dataset". You will likely find the answer on a site like Stack Overflow or the R documentation.
 
 ## Thanks!
 That's it for today's tutorial. There is no spoon.

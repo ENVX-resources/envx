@@ -18,7 +18,7 @@ output:
     progressive: true
     allow_skip: true
 runtime: shiny_prerendered
-description: "This tutorial will guide you through the steps to perform a two-sample t-test using R, including checking assumptions, viewing the data in `ggplot2`, and interpreting the results."
+description: "This tutorial will guide you through the steps to perform non-parametric tests using R, including checking assumptions, viewing the data in `ggplot2`, and interpreting the results."
 ---
 
 ```{r setup, eval=TRUE, include=FALSE}
@@ -83,7 +83,7 @@ button
 
 Real-world data often do not meet the assumptions of parametric tests, such as the normality of the data. In such cases, non-parametric tests can be viable alternatives, especially when the sample size is small and the data are skewed with outliers.
 
-In this tutoral we will focus on the non-parametric versions of the *t*-test, but there are many other non-parametric tests available for different types of data.
+In this tutorial we will focus on the non-parametric versions of the *t*-test, but there are many other non-parametric tests available for different types of data.
 
 ###
 
@@ -110,7 +110,7 @@ As usual, we should check the assumptions of the test **before** proceeding. By 
 
 ### Homogeneity of variances
 
-Non-parametric tests are not that much concerned about homogeneity of variances assumption but it can still be important to validate this assumption -- the Wilcoxon rank-sum test is sensitive to **symmetry** whereas the Mann-Whitney U test is concerned with the **central location of the distribution(s)** (i.e. median), which are all strongly affected by the spread of the data. If variances are equal, the results may be much easier to interpret!
+Non-parametric tests are not as concerned about the homogeneity of variances assumption, but it can still be important to validate this assumption -- the Wilcoxon signed-rank test is sensitive to **symmetry** whereas the Wilcoxon rank-sum (Mann-Whitney U) test is concerned with the **central location of the distribution(s)** (i.e. median), which are all strongly affected by the spread of the data. If variances are equal, the results may be much easier to interpret!
 
 ### What are the non-parametric tests that we will use?
 
@@ -282,9 +282,9 @@ This exercise is based on a simulated dataset that we will use to test the hypot
 
 ### Background
 
-Consider a randomised controlled trial evaluating a new anti-retroviral therapy for cattle infected with bovine immunodeficiency virus (BIV). The viral load in cattle (quantity of virus per milliliter of blood) was measured before and after treatment with the new drug.
+Consider a randomised controlled trial evaluating a new anti-retroviral therapy for cattle infected with bovine immunodeficiency virus (BIV). The viral load in cattle (quantity of virus per millilitre of blood) was measured before and after treatment with the new drug.
 
-We will use the data to test the hypothesis that the mean viral load in cattle is **lower** before and after treatment with the new drug -- a one-tailed test!
+We will use the data to test the hypothesis that the mean viral load in cattle is **lower** after treatment with the new drug than before -- a one-tailed test!
 
 ### HATPC
 
@@ -313,62 +313,45 @@ glimpse(virus)
 ```
 
 ###
-Plot the data to check the assumptions of the paired *t*-test.
+The paired *t*-test assumes that the **differences** between pairs are normally distributed, so we calculate and plot the differences.
 
 ```{r check_assumptions_2, message=FALSE}
-p1 <- ggplot(virus, aes(x = before)) +
-  geom_histogram() +
-  labs(title = "Viral load before treatment",
-       x = "Viral load",
-       y = "Frequency")
+virus$difference <- virus$after - virus$before
 
-p2 <- ggplot(virus, aes(x = after)) +
-  geom_histogram() +
-  labs(title = "Viral load after treatment",
-       x = "Viral load",
-       y = "Frequency")
+p1 <- ggplot(virus, aes(x = difference)) +
+  geom_histogram(bins = 5) +
+  labs(x = "Change in viral load", y = "Frequency")
 
-p3 <- ggplot(virus, aes(sample = before)) +
+p2 <- ggplot(virus, aes(sample = difference)) +
   geom_qq() +
-  geom_qq_line() +
-  labs(title = "Viral load before treatment")
+  geom_qq_line()
 
-p4 <- ggplot(virus, aes(sample = after)) +
-  geom_qq() +
-  geom_qq_line() +
-  labs(title = "Viral load after treatment")
-
-# boxplot
-p5 <- ggplot(virus, aes(x = "", y = before)) +
+p3 <- ggplot(virus, aes(x = "", y = difference)) +
   geom_boxplot() +
-  labs(title = "Viral load before treatment",
-       x = "",
-       y = "Viral load")
-
-p6 <- ggplot(virus, aes(x = "", y = after)) +
-  geom_boxplot() +
-  labs(title = "Viral load after treatment",
-       x = "",
-       y = "Viral load")
+  labs(x = "", y = "Change in viral load")
 
 library(patchwork)
-p1 + p3 + p5
-p2 + p4 + p6
+p1 + p2 + p3
+
+shapiro.test(virus$difference)
 ```
 
 
 ### 
 
 ```{r question-03, echo=FALSE}
-question("Based on the histograms, boxplots, and QQ-plots, do you think the data meet the assumptions of the paired t-test?",
+question("Based on the plots and the Shapiro-Wilk test, is there strong evidence that the differences are not normally distributed?",
   answer("Yes",
-  message = "This is not correct. The QQ-plots show that the data are not normally distributed."),
-  answer("No", correct = TRUE),
+  message = "This is not correct. The Shapiro-Wilk p-value is greater than 0.05 and the points in the QQ-plot do not deviate far from the line."),
+  answer("No", correct = TRUE,
+  message = "Correct! However, there are only 7 pairs, so it is hard to be confident about normality."),
   allow_retry = TRUE
   )
 
 ```
 
+### 
+A paired *t*-test would be reasonable here. However, with only 7 pairs it is difficult to verify normality, so for the sake of this tutorial we will proceed with the Wilcoxon signed-rank test.
 
 ### Test statistic
 
@@ -384,7 +367,7 @@ The results show that the p-value is smaller than 0.05, which means that we reje
 
 ## Thanks
 
-You have reached the end of this tutorial. We hope you have learned how to perform a two-sample *t*-test and interpret the results.
+You have reached the end of this tutorial. We hope you have learned how to perform non-parametric versions of the *t*-test and interpret the results.
 
 
 *This document is developed using resources that are available under a [Creative Commons Attribution 4.0 International license](https://github.com/usyd-soles-edu/.github/blob/main/cc-by), made available on the [SOLES Open Educational Resources repository](https://github.com/usyd-soles-edu).*
