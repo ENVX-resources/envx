@@ -23,10 +23,15 @@ runtime: shiny_prerendered
 
 ```{r setup, include=FALSE}
 library(learnr)
+library(ggplot2)
+library(readxl)
 knitr::opts_chunk$set(
 	cache = TRUE,
 	output = FALSE
 )
+
+# Exercises can only use objects created in this setup chunk
+dat <- read_xlsx("ENVX1002_tut09.xlsx", sheet = "r_lm")
 ```
 
 
@@ -36,7 +41,7 @@ We will build upon what has been covered in the lecture, focussing on understand
 
 Recall there are two ways to fit a simple linear regression -- **analytical** and **numerical**. We will fit a model with both approaches in Excel, and then numerically in R.
 
-The steps we will follow in this tutorial will be similar to what you will encounter in the practical, so in the practical you will able to lead your own learning a bit more.
+The steps we will follow in this tutorial will be similar to what you will encounter in the practical, so in the practical you will be able to lead your own learning a bit more.
 
 ## The data for this tutorial
 
@@ -89,7 +94,7 @@ In this example we focus on just `Nuclear` farms/power plants. We will focus on 
 **What type of data are these two selected columns?**
 
 ###
-To make the instructions more concise, there are dedicated sheets for each exercise with just our columns of interest (which we rename to `x_capacity_mw` and `y_generation_gwh_2019`) to make things easier in our calculations. We also have subset the rows where `primary_power == Nuclear`.
+To make the instructions more concise, there are dedicated sheets for each exercise with just our columns of interest (which we rename to `x_capacity_mw` and `y_generation_gwh_2019`) to make things easier in our calculations. We also have subset the rows where `primary_fuel == Nuclear`.
 
 Some power plants recorded zero generation and even negative numbers, most likely due to the plants being shut down for maintenance. We exclude these values as we only want instances when the power plant was operating normally. So we only include values where `generation_gwh_2019` is > 0.
 
@@ -129,7 +134,7 @@ where $b_0$ is the intercept, $b_1$ is the slope, and $\epsilon_i$ is the error 
 We can calculate the slope ($b_1$) using the following equation: 
 
 $$b_1 = \frac{\sum(x_i – \bar{x}) (y_i – \bar{y})} {\sum(x_i – \bar{x})^2} = \frac{SS_{xy}}{SS_{xx}}$$
-Once we have the slope, we can the calculate the intercept ($b_0$) using the following equation: 
+Once we have the slope, we can then calculate the intercept ($b_0$) using the following equation: 
 
 $$b_0 = \bar{y} – b_1 \bar{x}$$
 
@@ -184,7 +189,7 @@ We will now have a go at numerical fitting and see how different the output is t
 
 Numerical fitting is where the computer generates a series of random guesses until the optimal residual sum of squares (RSS) is found. We can do this in Excel using the Solver add-in.
 
-To install Solver -- File tab > Options > Add-ins > Solver Add-in > Ok. There is also some more detailed instructions on the tutorial and practical page for reference. We can access Solver in the Data tab.
+To install Solver -- File tab > Options > Add-ins > Solver Add-in > Ok. There are also some more detailed instructions on the tutorial and practical page for reference. We can access Solver in the Data tab.
 
 Solver is going to take into account a slope and intercept value, and guess the right combination to obtain the lowest RSS. We therefore need to provide 1) Slope ($b_1$), 2) Intercept ($b_0$), and 3) the RSS. We already have the first two values, but we need to calculate an RSS for Solver to start with. Let's get to work!
 
@@ -213,7 +218,7 @@ Now you will have the 3 cells required for Solver to do some solving.
 
 ### Running Solver
 
-5. In Excel, click the **Files** tab, click **Options** and then **Add-ins**. At the bottom of that page, where it says 'Manage', ensure "Excel Add-ins' is selected and click **Go**. 
+5. In Excel, click the **File** tab, click **Options** and then **Add-ins**. At the bottom of that page, where it says 'Manage', ensure 'Excel Add-ins' is selected and click **Go**. 
 
 A small window will pop up where you then need to tick the box next to 'Solver'. Click **Ok**.
 
@@ -225,7 +230,7 @@ A small window will pop up where you then need to tick the box next to 'Solver'.
 
 9. Solver is going to change the slope and intercept, so in the next box "By changing the variable cells:", we add in the cell references for where we have placed $b_0$ and $b_1$. 
 
-**Note**: Even though we want to fit a linear model, if we try "Selecting a Solving Method" as `Simplex LP`, it will give us an error -- because the assumption of linearity is not met by the data. We will discuss what this means next week. For now, we use the `GRG Nonlinear` options.
+**Note**: Even though we want to fit a linear model, if we try "Selecting a Solving Method" as `Simplex LP`, it will give us an error -- because the assumption of linearity is not met by the data. We will discuss what this means next week. For now, we use the `GRG Nonlinear` option.
 
 10. You can then click **Solve** and see what happens to your $b_1$ and $b_0$ values. 
 
@@ -237,15 +242,15 @@ b. Make a scatterplot of your $x$ and $y$ variables, add a trendline and show th
 
 ## Exercise 4: Fitting in R
 
-All of the calculations we have done in excel to fit the linear model are stored within a single function in R.
+All of the calculations we have done in Excel to fit the linear model are stored within a single function in R.
 
 For this exercise we will use the sheet labelled **r_lm**.
 
 ###
 
-1. Similar to what you have been doing in previous weeks, set up a new project in a new directory and copy/paste your excel file into this directory. 
+1. Similar to what you have been doing in previous weeks, set up a new project in a new directory and copy/paste your Excel file into this directory. 
 
-3. Read the data in:
+2. Read the data in:
 
 ```{r read}
 
@@ -259,21 +264,21 @@ You should see only the two columns we are interested in.
 
 ###
 
-4. Run some quick exploratory analysis using the `summary()` function. 
+3. Run some quick exploratory analysis using the `summary()` function. 
 
 ```{r summary, exercise = TRUE}
 
 
 ```
 
-5. Run a correlation analysis between the two variables using the `cor()` function and create a scatterplot with `plot()` or `ggplot()`.
+4. Run a correlation analysis between the two variables using the `cor()` function and create a scatterplot with `plot()` or `ggplot()`.
 
 ```{r cor, exercise = TRUE}
 
 
 ```
 
-Are these values similar to what we found in excel?
+Are these values similar to what we found in Excel?
 
 ### Fitting a linear model in R
 

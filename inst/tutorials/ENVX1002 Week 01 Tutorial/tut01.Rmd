@@ -65,7 +65,7 @@ Open RStudio and type the following code into the console:
 sessionInfo()
 ```
 
-This will provide you with information about the versions of R and RStudio you are using. Make sure that it matches with the versions that you have installed.
+This will provide you with information about the version of R you are using. Make sure that it matches the version that you have installed.
 
 
 ### General options
@@ -218,4 +218,4 @@ Try these examples yourself as we go through them together. Remember, you can al
 
 ## Thanks
 
-You have reached the end of this tutorial. We hope that this tutorial has helped you set up your RStudio environment and given you a taste of basic R operations. If you have any questions, jump onto Ed discussion board and ask away. See you next week!
+You have reached the end of this tutorial. We hope that this tutorial has helped you set up your RStudio environment and given you a taste of basic R operations. If you have any questions, jump onto the Ed discussion board and ask away. See you next week!

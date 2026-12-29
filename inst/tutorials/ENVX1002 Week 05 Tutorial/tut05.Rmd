@@ -27,7 +27,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 This tutorial will cover the basics of hypothesis testing and 1-sample t-tests. Work through the tutorial and answer the questions to test your understanding of the material. There is an additional practice quiz in Canvas to complete after this tutorial.
 
-### learning outcomes
+### Learning outcomes
 
 - Understand the concept of hypothesis testing
 - Understand the concept of 1-sample t-tests
@@ -35,7 +35,7 @@ This tutorial will cover the basics of hypothesis testing and 1-sample t-tests. 
 
 ### Story
 
-In this tutorial, we will learn how to use one-sample t-tests to analyze koala health. Specifically, we'll examine if there's a significant difference in the average weight of a koala population from a known average weight of 8.5kg for healthy adult koalas. This is important to know for koala conservation efforts.
+In this tutorial, we will learn how to use one-sample t-tests to analyse koala health. Specifically, we'll examine if there's a significant difference in the average weight of a koala population from a known average weight of 8.5kg for healthy adult koalas. This is important to know for koala conservation efforts.
 
 ![By Caspa, Adobe stock images](images/Koala.jpeg){width="75%"}
 
@@ -57,8 +57,8 @@ For our koala example, the null hypothesis is that the average weight of the koa
 ```{r q1, echo=FALSE}
 
 message1 <- "This is the alternate hypothesis."
-message2 <- "This is the alternate hypothsis for a one tailed one sample t-test."
-message3 <- "This is the alternate hypothsis for a one tailed one one sample t-test."
+message2 <- "This is the alternate hypothesis for a one tailed one sample t-test."
+message3 <- "This is the alternate hypothesis for a one tailed one sample t-test."
 
 question("What is the null hypothesis for the koala example?",
   answer("$H_0: \\mu = 8.5$", correct = TRUE),
@@ -72,8 +72,8 @@ question("What is the null hypothesis for the koala example?",
 ```{r q2, echo=FALSE}
 
 message1 <- "This is the null hypothesis."
-message2 <- "This is the alternate hypothsis for a one tailed one sample t-test."
-message3 <- "This is the alternate hypothsis for a one tailed one one sample t-test."
+message2 <- "This is the alternate hypothesis for a one tailed one sample t-test."
+message3 <- "This is the alternate hypothesis for a one tailed one sample t-test."
 
 question("What is the alternate hypothesis for the koala example considering we are interested in whether or not our sample of koalas is either lighter or heavier than 8.5kg?",
   answer("$H_0: \\mu = 8.5$", message = message1),
@@ -88,7 +88,7 @@ question("What is the alternate hypothesis for the koala example considering we 
 
 Imagine we're studying a population of koalas and have collected the following weights in kg from a random sample of 10 koalas. 
 
-After stating our hypothesis, the next step to test the assumptions (**A**). The key assumptions for a one-sample t-test are that the sample data is normally distributed and that the sample data is independent (randomly sampled from a population). We will first test the assumption that the sample data is normally distributed. We can do this by using the Shapiro-Wilks test and then we will produce a boxplot and a qq normal plot.
+After stating our hypothesis, the next step is to test the assumptions (**A**). The key assumptions for a one-sample t-test are that the sample data is normally distributed and that the sample data is independent (randomly sampled from a population). We will first test the assumption that the sample data is normally distributed. We can do this by using the Shapiro-Wilk test and then we will produce a boxplot and a qq normal plot.
 
 ```{r koala-weights, exercise=TRUE}
 koala_weights <- data.frame(Weight_kg = c(8, 8.5, 7.8, 9, 8.2, 8.4, 7.5, 9.1, 8.3, 7.9))
@@ -108,7 +108,7 @@ koala_weights <- data.frame(Weight_kg = c(8, 8.5, 7.8, 9, 8.2, 8.4, 7.5, 9.1, 8.
 shapiro.test(koala_weights$Weight_kg)
 ```
 
-What does the Shapiro-Wilks test tell us about the normality of the sample data? If the p-value is greater than 0.05, we fail to reject the null hypothesis and assume that the sample data is normally distributed. If the p-value is less than 0.05, we reject the null hypothesis and assume that the sample data is not normally distributed. What is the case in your above example?
+What does the Shapiro-Wilk test tell us about the normality of the sample data? If the p-value is greater than 0.05, we fail to reject the null hypothesis and assume that the sample data is normally distributed. If the p-value is less than 0.05, we reject the null hypothesis and assume that the sample data is not normally distributed. What is the case in your above example?
 
 ```{r boxplot, exercise=TRUE}
 koala_weights <- data.frame(Weight_kg = c(8, 8.5, 7.8, 9, 8.2, 8.4, 7.5, 9.1, 8.3, 7.9))
@@ -145,10 +145,10 @@ message2 <- "This is incorrect as the p-value is greater than 0.05, so we fail t
 message3 <- "This is incorrect as the qqplot shows that the points do not deviate far from the line."
 
 question("Which statement is most correct?",
-  answer("1. Our Shapiro-Wilks test p > 0.05, so we fail to reject the null hypothesis and 2. Our qq normal plot shows that our the points lie approximately along the line so we can assume that our sample is normally distributed", correct = TRUE),
-  answer("1. Our Shapiro-Wilks test p > 0.05, so we fail to reject the null hypothesis and 2. Our qq normal plot shows that our the points lie approximately along the line. We can assume that our sample is NOT normally distributed", message = message1), 
-  answer("1. Our Shapiro-Wilks test p < 0.05, so we fail to reject the null hypothesis and 2. Our qq normal plot shows that our the points lie approximately along the line. We can assume that our sample is normally distributed", message = message2), 
-  answer("1. Our Shapiro-Wilks test p > 0.05, so we fail to reject the null hypothesis and 2. Our qq normal plot shows that our the points do NOT lie approximately along the line. We can assume that our sample is NOT normally distributed", message = message3),
+  answer("1. Our Shapiro-Wilk test p > 0.05, so we fail to reject the null hypothesis and 2. Our qq normal plot shows that the points lie approximately along the line so we can assume that our sample is normally distributed", correct = TRUE),
+  answer("1. Our Shapiro-Wilk test p > 0.05, so we fail to reject the null hypothesis and 2. Our qq normal plot shows that the points lie approximately along the line. We can assume that our sample is NOT normally distributed", message = message1), 
+  answer("1. Our Shapiro-Wilk test p < 0.05, so we fail to reject the null hypothesis and 2. Our qq normal plot shows that the points lie approximately along the line. We can assume that our sample is normally distributed", message = message2), 
+  answer("1. Our Shapiro-Wilk test p > 0.05, so we fail to reject the null hypothesis and 2. Our qq normal plot shows that the points do NOT lie approximately along the line. We can assume that our sample is NOT normally distributed", message = message3),
   random_answer_order = TRUE
 )
 ```
@@ -178,8 +178,8 @@ Remember: Statistical significance is a measure of the probability that an obser
 ```{r q4, echo=FALSE}
 
 message1 <- "This is incorrect as our p-value is greater than 0.05."
-message2 <- "This is incorrect the p-value is indeed greater than 0.05, so we fail to reject the null hypothesis and state that there is NO strong evidence that our sample weight is different from the hypothesised mean."
-message3 <- "This is incorrect as our p-value is greater than 0.05 and there is strong evidence that our sample weight is different from the hypothesised mean."
+message2 <- "This is incorrect. The p-value is indeed greater than 0.05, so we fail to reject the null hypothesis and state that there is NO strong evidence that our sample weight is different from the hypothesised mean."
+message3 <- "This is incorrect as our p-value is greater than 0.05 and there is no strong evidence that our sample weight is different from the hypothesised mean."
 
 question("Which statement is most correct?",
   answer("Our t-test shows p > 0.05, so we fail to reject the null hypothesis so there is no strong evidence to suggest the mean of our sample weights is different from the hypothesised mean", correct = TRUE),
@@ -192,15 +192,15 @@ question("Which statement is most correct?",
 
 ## Conclusion
 
-Based on the p-value of 0.13, which is greater than the significance level of 0.05, what is our final conclusion? Take a moment to think about whether this good news for the koala population?
+Based on the p-value of 0.19, which is greater than the significance level of 0.05, what is our final conclusion? Take a moment to think about whether this is good news for the koala population?
 
 ### Solution
 
-In conclusion, we have found that there is no strong evidence to suggest that the average weight of the koala population is different from 8.5kg. This is based on the p-value of 0.13, which is greater than the significance level of 0.05. Therefore, we fail to reject the null hypothesis. This is good news for the koala population, as it suggests that the average weight of the population is not significantly different from the healthy average weight of 8.5kg.
+In conclusion, we have found that there is no strong evidence to suggest that the average weight of the koala population is different from 8.5kg. This is based on the p-value of 0.19, which is greater than the significance level of 0.05. Therefore, we fail to reject the null hypothesis. This is good news for the koala population, as it suggests that the average weight of the population is not significantly different from the healthy average weight of 8.5kg.
 
 ## Summary
 
-In this tutorial, we have learned how to use one-sample t-tests to analyze koala health. Specifically, we examined if there's a significant difference in the average weight of a koala population from a known average weight of 8.5kg for healthy adult koalas. We followed the steps below to conduct the analysis:    
+In this tutorial, we have learned how to use one-sample t-tests to analyse koala health. Specifically, we examined if there's a significant difference in the average weight of a koala population from a known average weight of 8.5kg for healthy adult koalas. We followed the steps below to conduct the analysis:    
 
 **H:** Write the null and alternative hypotheses \
 **A:** Test assumptions that the sample data is normally distributed \
@@ -224,10 +224,10 @@ koala_weights <- data.frame(Weight_kg = c(8, 8.5, 7.8, 9, 8.2, 8.4, 7.5, 9.1, 8.
 
 ```
 
-Has your conclusion changed? Haw did the p-value change? Note that you will need to run this example in R-Studio
+Has your conclusion changed? How did the p-value change? Note that you will need to run this example in RStudio.
 
 ## Thanks
 
-You have reached the end of this tutorial. If you have any questions, jump onto Ed discussion board and ask away. Good luck!
+You have reached the end of this tutorial. If you have any questions, jump onto the Ed discussion board and ask away. Good luck!
 
 This document is developed using resources that are available under a [Creative Commons Attribution 4.0 International license](https://github.com/usyd-soles-edu/.github/blob/main/cc-by), made available on the [SOLES Open Educational Resources repository](https://github.com/usyd-soles-edu).

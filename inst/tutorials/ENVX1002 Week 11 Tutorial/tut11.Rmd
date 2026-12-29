@@ -27,6 +27,10 @@ knitr::opts_chunk$set(
 	cache = TRUE,
 	output = FALSE
 )
+
+# Exercises can only use objects created in this setup chunk
+dat <- read.csv("ENVX1002_tut11.csv")
+sub <- dat[, c("ESP", "MrRTF", "SlopeDeg", "rad_k", "NDVI_50", "temp")]
 ```
 
 ## What we will cover in this tutorial
@@ -39,7 +43,7 @@ The ESP data is collected from 55 cm depth in the soil profile -- how well can t
 
 The aim of my study was to find a better way to predict sodicity in soils across the Murray-Darling Basin. 
 
-The Murray-Darling Basin encompasses a huge portion of Eastern Australia (approx. 1,059,000 km^2^; ABS 2015) and is a significant area of agricultural production, annually contributing $24 billion food and fibre to the Australian Economy. 
+The Murray-Darling Basin encompasses a huge portion of Eastern Australia (approx. 1,059,000 km^2^; ABS 2015) and is a significant area of agricultural production, annually contributing $24 billion in food and fibre to the Australian Economy. 
 
 ![Image: Map of Australia with Murray-Darling Basin outlined in red.](images/MDB_Australia_map.jpg){width=100%}
 
@@ -57,7 +61,7 @@ Modelling allows us to predict our response variable based on a shared relations
 
 The response variable for our models will be Exchangeable Sodium Percentage (ESP), which is a measure of sodium present in the soil.
 
-The dataset I have sourced ESP from was obtained from the National Soil Site Collation ([NSSC](https://researchdata.edu.au/csiro-national-soil-site-database/444301)). The NSSC is a freely accessible database compiled from a range of soil surveys conducted within the last 50 years. This dataset is huge, so I have taken a random subset of 95 samples using the `sample()` function in R.  
+The dataset I have sourced ESP from was obtained from the National Soil Site Collation ([NSSC](https://researchdata.edu.au/csiro-national-soil-site-database/444301)). The NSSC is a freely accessible database compiled from a range of soil surveys conducted within the last 50 years. This dataset is huge, so I have taken a random subset of 50 samples using the `sample()` function in R.  
 
 ### Data dictionary
 
@@ -98,16 +102,10 @@ Therefore we will explore the predictors through correlation analysis and select
 Download the data by clicking the button below:
 
 ```{r message=FALSE, echo=FALSE}
-# 
-# downloadthis::download_file(
-#   path = "ENVX1002_tut11.csv",
-#   output_name = "ENVX1002_tut11",
-#   button_label = "Download ENVX1002_tut11.csv",
-#   button_type = "danger",
-#   has_icon = TRUE,
-#   icon = "fa fa-save",
-#   self_contained = FALSE
-# )
+envx::create_download_button(
+  "ENVX1002_tut11.csv",
+  button_label = "Download ENVX1002_tut11.csv"
+)
 ```
 
 ### Reading in data 
@@ -116,8 +114,12 @@ First of all, don't forget to set up and open up/save a fresh Quarto document.
 
 Next we can read in the data and check the structure (`str`). What are the variable types?
 
-```{r eda, exercise=TRUE}
+```{r eda}
 dat = read.csv("ENVX1002_tut11.csv", header=T)
+```
+
+```{r eda-exercise, exercise=TRUE}
+
 ```
 
 ###
@@ -126,10 +128,10 @@ Notice all of the variables are numeric (and therefore continuous), except the c
 
 ### Selecting variables of interest
 
-We shall reduce the size of the dataset to keep things parimonious. We will select our response variable (ESP), but we also need to work out which variables are most strongly correlated with ESP.
+We shall reduce the size of the dataset to keep things parsimonious. We will select our response variable (ESP), but we also need to work out which variables are most strongly correlated with ESP.
 
 ```{r cor}
-# The dataset is called 'dat' - we want to remove the first column ("ID") so use `dat[-c(1)]`
+# The dataset is called 'dat' - we want to remove the first column ("Site") so use `dat[-c(1)]`
 
 cor(dat[-c(1)]) |> round(2)
 
@@ -156,7 +158,7 @@ sub = dat[,c("ESP", "MrRTF", "SlopeDeg", "rad_k", "NDVI_50", "temp")]
 
 Let's explore the data:
 
-- spread and center (`summary()`, `boxplot()`)
+- spread and centre (`summary()`, `boxplot()`)
 - scatterplots (`pairs()`, `psych::pairs.panels()`)
 - correlations (`cor()`, `corrplot()`)
 
@@ -169,7 +171,7 @@ Let's explore the data:
 
 The scatterplots support the correlation coefficients we obtained, as we can see it is possible to draw a line that many of the points follow, on many of the plots; however, they do not look linear. 
 
-There are some outliers in the plot, but as there are so many plots it is much harder to see. We are better off looking at measures of spread and center.
+There are some outliers in the plot, but as there are so many plots it is much harder to see. We are better off looking at measures of spread and centre.
 
 Looking at the summary output, the spread seems reasonable, makes sense - e.g. NDVI should be a value between 0 and 1, and slope of 9 degrees is quite steep, but still a real value. The ESP also contains some higher values which may be outliers, but the value is still a realistic value (<40% ESP)
 
@@ -197,7 +199,7 @@ $H_0 : \beta_k = 0$; slope of the fitted model = 0; therefore we could conclude 
 
 $H_1 : \beta_k \neq{0}$; slope of the fitted model $\neq$ 0, therefore we could conclude that our selected variable would indeed be a good predictor of ESP.
 
-The t-test is conducted for each of the predictor variables, with the test comparing a model with and without the selected variable. If we fail to reject $H_0$, we are saying the model is better without the predictor as it doesn't cause significant improvement in the fit. IF we reject $H_0$ we are saying the predictor significantly improves model fit and should not be removed.
+The t-test is conducted for each of the predictor variables, with the test comparing a model with and without the selected variable. If we fail to reject $H_0$, we are saying the model is better without the predictor as it doesn't cause significant improvement in the fit. If we reject $H_0$ we are saying the predictor significantly improves model fit and should not be removed.
 
 ### Fit the model and check assumptions
 
@@ -211,14 +213,14 @@ par(mfrow=c(2,2))
 
 ###
 
-- *Residuals vs fitted* (**L**): Borderline met. Points mostly scattered about the mean, but red line (the mean) doesn't follow the dotted line as expected. The slight upward curve of the mean suggests the relationship may not be linear. We can contnue, but not expect our model to completely represent the relationship. 
-- *Normal Q-Q* (**N**): Majority of the points lie on the line; therefore Residuals normally distributed.
+- *Residuals vs fitted* (**L**): Borderline met. Points mostly scattered about the mean, but red line (the mean) doesn't follow the dotted line as expected. The slight upward curve of the mean suggests the relationship may not be linear. We can continue, but not expect our model to completely represent the relationship. 
+- *Normal Q-Q* (**N**): Majority of the points lie on the line; therefore residuals are normally distributed.
 - *Scale-Location* (**E**): Generally evenly scattered, light fanning if anything and line is mostly straight. Homogeneity of variance in the residuals has been met. 
 - *Residuals vs leverage*: No points lying in the top or bottom right corners or bordering the 0.5 boundary, indicating no specific points significantly influencing the model. 
 
 Observing the plots, we can conclude the assumptions have now been met, but keeping in mind this may not be the best model in the end.
 
-Let's continue to interpretation of or model.
+Let's continue to interpretation of our model.
 
 ## Interpret model output
 ###
@@ -242,13 +244,13 @@ Now the fun part, we can look at our model coefficients:
 summary(mod)[4]
 ```
 
-Under `Estimate` we can draw out our values for $b_0$ and $b_1$ to $b_4$ and write the model equation. 
+Under `Estimate` we can draw out our values for $b_0$ and $b_1$ to $b_5$ and write the model equation. 
 
 - $b_0$ = 5.7208 (Intercept)
 - $b_1$ = 1.3670 (MrRTF)
 - $b_2$ = -0.2434 (SlopeDeg)     
 - $b_3$ = -6.0582 (rad_k)
-- $b_4$ =  3.8796 (NDVI_5)
+- $b_4$ =  3.8796 (NDVI_50)
 - $b_5$ =  0.2094 (temp)
 
 Notation for the coefficients can be in any order (i.e. $b_3$ could refer to MrRTF), I just went in order of the output. 
@@ -257,7 +259,7 @@ Therefore:
 
 ###
 
-ESP = 5.7208 + 1.3670 * MrRTF -0.2434 * SlopeDeg -0.2434 * rad_k + 3.8796 * NDVI_5 + 0.2094 * temp 
+ESP = 5.7208 + 1.3670 * MrRTF - 0.2434 * SlopeDeg - 6.0582 * rad_k + 3.8796 * NDVI_50 + 0.2094 * temp 
 
 How do we interpret the estimate?
 
@@ -279,7 +281,7 @@ More specifically:
 
 > "As NDVI_50 increases by 1, ESP increases by 3.8796%, given all other variables are held constant."
 
-> "As temp increases by 1, ESP increases by 0.2094, given all other variables are held constant."
+> "As temp increases by 1, ESP increases by 0.2094%, given all other variables are held constant."
 
 
 ### Hypothesis testing
@@ -298,7 +300,7 @@ We will test this by observing the results of the F-test at the end of the model
 summary(mod)
 ```
 
-The P-value for our F-statistic is much smaller than 0.05 (P = 0.0001095), so we reject the null hypothesis and conclude the model is significant. At least one of our predictor variables are significant, and the model fits better than the model fit with only the intercept. 
+The P-value for our F-statistic is much smaller than 0.05 (P = 0.0001095), so we reject the null hypothesis and conclude the model is significant. At least one of our predictor variables is significant, and the model fits better than the model fit with only the intercept. 
 
 ### Set 2: Are our predictors significant?
 
@@ -322,7 +324,7 @@ summary(mod)
 
 ```
 
-The closer the residual standard error is to zero, the better, and the value is on the same scale as the response variable. In this case the residual standard error is easier to interpret as it is untransformed. If we remember back to our summary of ESP, the values ranged from 0 to 32%, so a Residual Standard Error of 6.4 is not too bad, but could be better.
+The closer the residual standard error is to zero, the better, and the value is on the same scale as the response variable. In this case the residual standard error is easier to interpret as it is untransformed. If we remember back to our summary of ESP, the values ranged from 0 to 32%, so a Residual Standard Error of 6.5 is not too bad, but could be better.
 
 On that same line we can see the degrees of freedom, which in this case is 44 (df = n-(p+1), where n = number of observations, p = number of predictors, and the 1 accounts for the intercept). In the dataset we have 50 observations and in the model we have 5 predictors, therefore df = 50-(5+1) = 44. 
 
@@ -336,19 +338,19 @@ For the statistical conclusion we are reporting the results of our hypothesis te
 
 Observing the model output, and in particular the output for the F-test, we can see that our model is significant (P<0.05) and so we can reject the null hypothesis. By rejecting the null hypothesis we can conclude at least one predictor is significant within the model, and our model fits significantly better than the intercept-only model.
 
-Furthermore, in support of the F-test results, the t-test results indicate there are two significant predictors in the model (MrRTF and rad_k; P = 0.006 and 0.028, respectively), allowing us to reject the null hypothesis for these partial regression coefficients alone. The remaining predictors are non-significant (P>0.05) therefore we fail to retain the null hypotheses for these predictors, stating the model may be better without them.
+Furthermore, in support of the F-test results, the t-test results indicate there are two significant predictors in the model (MrRTF and rad_k; P = 0.006 and 0.028, respectively), allowing us to reject the null hypothesis for these partial regression coefficients alone. The remaining predictors are non-significant (P>0.05) therefore we fail to reject the null hypotheses for these predictors, stating the model may be better without them.
 
 ### Scientific conclusion
 
 We can then report the results in the context of our original aim: 
 
-We can conclude that not all of our selected remote sensing variables are significant predictors of ESP at 55cm depth in the profile. The model was significant, and MrRTF and radiometrics-potassium were significant predictors of ESP (P<0.05). Although significant, the model only accounts for 36.5% of variation in ESP, so further exploration into  alternative predictor combinations or modelling methods is needed.
+We can conclude that not all of our selected remote sensing variables are significant predictors of ESP at 55cm depth in the profile. The model was significant, and MrRTF and radiometrics-potassium were significant predictors of ESP (P<0.05). Although significant, the model only accounts for 36.5% of variation in ESP, so further exploration into alternative predictor combinations or modelling methods is needed.
 
 ## Impact of excluding non-significant covariates
 ###
 To make the model more parsimonious, it is worth exploring whether removal of the non-significant predictors improves the model fit. 
 
-```{r, exercise=TRUE}
+```{r reduced-model, exercise=TRUE}
 # let's fit a model for our df 'sub', with ONLY our significant predictors MrRTF and rad_k
 
 ```
