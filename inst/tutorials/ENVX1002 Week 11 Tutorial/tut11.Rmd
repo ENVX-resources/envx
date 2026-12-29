@@ -273,15 +273,15 @@ General statement:
 
 More specifically: 
 
-> "As MrRTF increases by 1, ESP increases by 1.3670%, given all other variables are held constant."
+> "As MrRTF increases by 1, ESP increases by 1.3670 percentage points, given all other variables are held constant."
 
-> "As SlopeDeg increases by 1, ESP DECREASES by 0.2434%, given all other variables are held constant." (decreases because of negative coefficient)
+> "As SlopeDeg increases by 1, ESP DECREASES by 0.2434 percentage points, given all other variables are held constant." (decreases because of negative coefficient)
 
-> "As rad_k increases by 1, ESP decreases by 6.0582%, given all other variables are held constant." 
+> "As rad_k increases by 1, ESP decreases by 6.0582 percentage points, given all other variables are held constant." 
 
-> "As NDVI_50 increases by 1, ESP increases by 3.8796%, given all other variables are held constant."
+> "As NDVI_50 increases by 1, ESP increases by 3.8796 percentage points, given all other variables are held constant."
 
-> "As temp increases by 1, ESP increases by 0.2094%, given all other variables are held constant."
+> "As temp increases by 1, ESP increases by 0.2094 percentage points, given all other variables are held constant."
 
 
 ### Hypothesis testing
