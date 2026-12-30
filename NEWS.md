@@ -1,5 +1,46 @@
 <!-- NEWS.md is maintained by https://cynkra.github.io/fledge, do not edit -->
 
+# envx 0.0.0.9016 (2026-12-30)
+
+## Features
+
+- `library(envx)` now shows a tree banner, the tutorials installed, the main commands and a short tip.
+
+## Bug fixes
+
+- Tutorials no longer depend on packages that envx does not install.
+
+- Exercises in the Week 9, 10 and 11 tutorials can now find their data.
+
+- The Week 11 and 12 tutorials now have working download buttons for their data.
+
+- `check_version()` now gives the correct command for updating envx.
+
+### Corrections to tutorial content
+
+- Week 3: Quarto option names, and the comparison of penguin bill lengths.
+
+- Week 4: the tree height quiz question now asks about 70 to 82 feet.
+
+- Week 5: the p-value in the koala example is 0.19, not 0.13.
+
+- Week 6: normality is now checked separately for each breed.
+
+- Weeks 7 and 8: normality is now checked on the paired differences, and the quiz question has changed to match.
+
+- Week 11: the `rad_k` coefficient in the model equation, and changes in ESP are now given in percentage points.
+
+- Week 12: the R-squared value of the transformed linear model.
+
+- Fix typos across the tutorials.
+
+## Chore
+
+- Remove `download_button()`. Use `create_download_button()` instead.
+
+- Make the package much smaller to download by compressing large images and removing an unused presentation.
+
+
 # envx 0.0.0.9015 (2026-02-23)
 
 - Same as previous version.
